@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ギャラリー | シーバンス — 伊豆ダイビングの水中写真</title>
+  <meta name="description" content="シーバンスの水中写真ギャラリー。大瀬崎・IOP・琴が浜・神子元島など伊豆の海の美しい世界をご覧ください。">
+  <meta name="keywords" content="伊豆ダイビング写真,水中写真,大瀬崎,IOP,神子元島,ハンマーヘッド,ダイビングギャラリー">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://seavans.jp/gallery.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://seavans.jp/gallery.html">
+  <meta property="og:title" content="ギャラリー | シーバンス">
+  <meta property="og:description" content="伊豆の水中写真ギャラリー。大瀬崎・IOP・神子元島など伊豆の海の絶景をご覧ください。">
+  <meta property="og:image" content="https://seavans.jp/images/og-gallery.jpg">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="シーバンス">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/seavans.css">
+  <style>
+    /* ── FILTER BAR ── */
+    .filter-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 3rem;
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-right: 0.4rem; }
+    .filter-btn {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.4rem 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+
+    /* ── PHOTO GRID ── */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+    .photo-item {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background: var(--navy);
+      cursor: pointer;
+    }
+    .photo-item.wide {
+      grid-column: span 2;
+    }
+    .photo-item.tall {
+      grid-row: span 2;
+    }
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      transition: transform 0.4s;
+    }
+    .photo-item:hover .photo-placeholder {
+      transform: scale(1.08);
+    }
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13,46,66,0.85) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.2rem;
+    }
+    .photo-item:hover .photo-overlay {
+      opacity: 1;
+    }
+    .photo-caption {
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .photo-region {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--sky);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    /* gradient variants for photos */
+    .pg-1 { background: linear-gradient(145deg, #091c2a, #4a9fc4); }
+    .pg-2 { background: linear-gradient(145deg, #0f2e42, #1a5c8a); }
+    .pg-3 { background: linear-gradient(145deg, #1a5c8a, #6bb8d4); }
+    .pg-4 { background: linear-gradient(145deg, #133a52, #2a7aaa); }
+    .pg-5 { background: linear-gradient(145deg, #0a1e2a, #3a88b0); }
+    .pg-6 { background: linear-gradient(145deg, #1e4a6a, #7abcd4); }
+    .pg-7 { background: linear-gradient(145deg, #071520, #1a5c8a); }
+    .pg-8 { background: linear-gradient(145deg, #0d2e42, #4a9fc4); }
+    .pg-9 { background: linear-gradient(145deg, #162d3f, #3a7fa0); }
+    .pg-10 { background: linear-gradient(145deg, #091c2a, #2a6a8a); }
+    .pg-11 { background: linear-gradient(145deg, #0f2540, #5a9fc4); }
+    .pg-12 { background: linear-gradient(145deg, #1a4060, #7abcd4); }
+
+    /* ── VIDEO SECTION ── */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .video-card {
+      background: var(--white);
+      border-bottom: 3px solid transparent;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+    .video-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(13,46,66,0.1);
+      border-bottom-color: var(--sky);
+    }
+    .video-thumb {
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .play-btn {
+      width: 64px;
+      height: 64px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      transition: transform 0.2s, background 0.2s;
+      cursor: pointer;
+    }
+    .video-card:hover .play-btn {
+      transform: scale(1.1);
+      background: var(--white);
+    }
+    .video-duration {
+      position: absolute;
+      bottom: 0.8rem;
+      right: 0.8rem;
+      background: rgba(13,46,66,0.82);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+    }
+    .video-body { padding: 1.2rem 1.5rem 1.5rem; }
+    .video-title { font-size: 1rem; font-weight: 800; color: var(--navy); margin-bottom: 0.3rem; }
+    .video-meta { font-size: 0.75rem; color: var(--muted); }
+
+    /* ── INSTAGRAM STRIP ── */
+    .insta-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0;
+    }
+    .insta-item {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .insta-item:hover .photo-placeholder { transform: scale(1.08); }
+    .insta-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(13,46,66,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .insta-item:hover .insta-overlay { opacity: 1; }
+
+    @media (max-width: 900px) {
+      .filter-bar { padding: 1rem 1.5rem; }
+      .photo-grid { grid-template-columns: repeat(2, 1fr); }
+      .photo-item.wide { grid-column: span 1; }
+      .photo-item.tall { grid-row: span 1; }
+      .video-grid { grid-template-columns: 1fr; }
+      .insta-strip { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .photo-grid { grid-template-columns: 1fr; }
+      .insta-strip { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="site-nav" aria-label="メインナビゲーション">
+      <a href="index.html" class="nav-logo">SEA<span>VANS</span></a>
+      <button class="nav-burger" id="navBurger" aria-label="メニューを開く" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks" role="list">
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="about.html">ショップ紹介</a></li>
+        <li><a href="dive-sites.html">ダイブサイト</a></li>
+        <li><a href="services.html">サービス・料金</a></li>
+        <li><a href="gallery.html" aria-current="page">ギャラリー</a></li>
+        <li><a href="contact.html">お問い合わせ</a></li>
+        <li><a href="contact.html" class="nav-cta">今すぐ予約</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-hero">
+      <div class="eyebrow">Gallery</div>
+      <h1>ギャラリー</h1>
+    </div>
+
+    <!-- FILTER -->
+    <div class="filter-bar" role="navigation" aria-label="カテゴリフィルター">
+      <span class="filter-label">カテゴリ:</span>
+      <button class="filter-btn active">すべて</button>
+      <button class="filter-btn">マンタ</button>
+      <button class="filter-btn">ウミガメ</button>
+      <button class="filter-btn">サンゴ礁</button>
+      <button class="filter-btn">地形・洞窟</button>
+      <button class="filter-btn">魚群</button>
+      <button class="filter-btn">ナイトダイブ</button>
+    </div>
+
+    <!-- PHOTO GRID -->
+    <div class="photo-grid" aria-label="水中写真ギャラリー">
+      <div class="photo-item wide pg-1">
+        <div class="photo-placeholder">🦈</div>
+        <div class="photo-overlay">
+          <div class="photo-caption">
+            <span class="photo-region">下田エリア</span>
+            神子元島 — ハンマーヘッドの群れ
+          </div>
+        </div>
+      </div>
+      <div class="photo-item pg-2">
+        <div class="photo-placeholder">🐠</div>
+        <div class="photo-overlay">
+          <div class="photo-caption">
+            <span class="photo-region">沼津エリア</span>
+            大瀬崎 湾内
+          </div>
+        </div>
+      </div>
+      <div class="photo-item pg-3">
+        <div class="photo-placeholder">🌊</div>
+        <div class="photo-overlay">
+          <div class="photo-caption">
+            <span class="photo-region">伊東エリア</span>
+            城ヶ崎 洞窟アーチ
+          </div>
+        </div>
+      </div>
+      <div class="photo-item pg-4">
+        <div class="photo-placeholder">🦑</div>
+        <div class="photo-overlay">
+          <div class="photo-caption">
+            <span class="photo-region">伊東エリア</span>
+            IOP — ハナタツ
+          </div>
+        </div>
+      </div>
+      <div class="photo-item tall pg-5">
+        <div class="photo-placeholder">🐡</div>
+        <div class="photo-overlay">
+          <div class="photo-caption">
+            <span class="photo-region">下田エリア</span>
+            琴が浜 ソフトコーラル
+          </div>
+        </div>
+      </div>
+      <div class="photo-item pg-6">
+        <div class="photo-placeholder">🦀</div>
+        <div class="photo-overlay">
+          <div class="photo-caption">
+            <span class="photo-region">伊東エリア</span>
+            富戸 ウミウシの世界
+          </div>
+        </div>
+      </div>
+      <div class="photo-item pg-7">
+        <div class="photo-placeholder">🐢</div>
+        <div class="photo-overlay">
+          <div class="photo-caption">
+            <span class="photo-region">沼津エリア</span>
+            大瀬崎 外海ドリフト
+          </div>
+        </div>
+      </div>
+      <div class="photo-item wide pg-8">
+        <div class="photo-placeholder">🐠</div>
+        <div class="photo-overlay">
+          <div class="photo-caption">
+            <span class="photo-region">伊東エリア</span>
+            IOP — 伊豆ブルーの海中風景
+          </div>
+        </div>
+      </div>
+      <div class="photo-item pg-9">
+        <div class="photo-placeholder">🌙</div>
+        <div class="photo-overlay">
+          <div class="photo-caption">
+            <span class="photo-region">下田エリア</span>
+            琴が浜 ナイトダイブ
+          </div>
+        </div>
+      </div>
+      <div class="photo-item pg-10">
+        <div class="photo-placeholder">🐟</div>
+        <div class="photo-overlay">
+          <div class="photo-caption">
+            <span class="photo-region">伊東エリア</span>
+            富戸 ハナタツのペア
+          </div>
+        </div>
+      </div>
+      <div class="photo-item pg-11">
+        <div class="photo-placeholder">🐙</div>
+        <div class="photo-overlay">
+          <div class="photo-caption">
+            <span class="photo-region">伊東エリア</span>
+            城ヶ崎 トンネル地形
+          </div>
+        </div>
+      </div>
+      <div class="photo-item pg-12">
+        <div class="photo-placeholder">🦈</div>
+        <div class="photo-overlay">
+          <div class="photo-caption">
+            <span class="photo-region">下田エリア</span>
+            神子元島 ドリフトダイブ
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIDEO -->
+    <section class="section">
+      <div class="container">
+        <div class="eyebrow-label">Video</div>
+        <h2 class="section-title">ダイビング<span>動画</span></h2>
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="video-thumb th-1">
+              <div class="play-btn">▶</div>
+              <div class="video-duration">4:32</div>
+            </div>
+            <div class="video-body">
+              <div class="video-title">神子元島 — ハンマーヘッドの群れ</div>
+              <div class="video-meta">2024年3月撮影 · 神子元島 · 水深30m</div>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="video-thumb th-2">
+              <div class="play-btn">▶</div>
+              <div class="video-duration">3:18</div>
+            </div>
+            <div class="video-body">
+              <div class="video-title">大瀬崎 外海ドリフト — 伊豆の醍醐味</div>
+              <div class="video-meta">2024年1月撮影 · 大瀬崎 · 水深25m</div>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="video-thumb th-3">
+              <div class="play-btn">▶</div>
+              <div class="video-duration">5:47</div>
+            </div>
+            <div class="video-body">
+              <div class="video-title">城ヶ崎 洞窟アーチ — 地形ダイブ</div>
+              <div class="video-meta">2023年11月撮影 · 城ヶ崎 · 水深18m</div>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="video-thumb th-4">
+              <div class="play-btn">▶</div>
+              <div class="video-duration">2:55</div>
+            </div>
+            <div class="video-body">
+              <div class="video-title">琴が浜 ナイトダイブ — 闇に輝く生命</div>
+              <div class="video-meta">2024年2月撮影 · 琴が浜 · ナイトダイブ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTAGRAM -->
+    <section class="section section-bg-pale">
+      <div class="container">
+        <div class="eyebrow-label">Instagram</div>
+        <h2 class="section-title">最新<span>インスタグラム</span></h2>
+        <p class="section-body" style="margin-bottom: 2rem;">毎日更新中。海の最新情報をフォローしてチェック！</p>
+      </div>
+      <div class="insta-strip">
+        <div class="insta-item pg-1"><div class="photo-placeholder">🐠</div><div class="insta-overlay">@seavans_jp</div></div>
+        <div class="insta-item pg-3"><div class="photo-placeholder">🐢</div><div class="insta-overlay">@seavans_jp</div></div>
+        <div class="insta-item pg-5"><div class="photo-placeholder">🌊</div><div class="insta-overlay">@seavans_jp</div></div>
+        <div class="insta-item pg-7"><div class="photo-placeholder">🦈</div><div class="insta-overlay">@seavans_jp</div></div>
+        <div class="insta-item pg-9"><div class="photo-placeholder">🐡</div><div class="insta-overlay">@seavans_jp</div></div>
+        <div class="insta-item pg-11"><div class="photo-placeholder">🦑</div><div class="insta-overlay">@seavans_jp</div></div>
+      </div>
+      <div style="text-align: center; padding: 2rem 3rem 0;">
+        <a href="#" class="btn btn-outline-blue" rel="noopener" aria-label="Instagramでシーバンスをフォローする">Instagram をフォロー →</a>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta-section">
+      <div class="cta-text">
+        <div class="cta-title">この海で、あなただけの思い出を。</div>
+        <div class="cta-sub">プロガイドと一緒に最高の1枚を撮りに行きましょう。</div>
+      </div>
+      <a href="contact.html" class="btn btn-orange">ダイブを予約する →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <a href="index.html" class="footer-brand">SEA<span>VANS</span></a>
+      <p class="footer-info">〒259-0301 神奈川県足柄下郡湯河原町中央1丁目10-2<br>TEL: 0465-XX-XXXX<br>JUDF認定ダイビングショップ</p>
+    </div>
+    <nav aria-label="フッターナビ1"><div class="footer-heading">ページ</div><ul><li><a href="index.html">ホーム</a></li><li><a href="about.html">ショップ紹介</a></li><li><a href="dive-sites.html">ダイブサイト</a></li><li><a href="services.html">サービス・料金</a></li></ul></nav>
+    <nav aria-label="フッターナビ2"><div class="footer-heading">サポート</div><ul><li><a href="services.html#how">予約方法</a></li><li><a href="services.html#faq">よくある質問</a></li><li><a href="contact.html">アクセス</a></li><li><a href="contact.html">お問い合わせ</a></li></ul></nav>
+    <nav aria-label="SNS"><div class="footer-heading">Follow Us</div><ul><li><a href="#" rel="noopener">Instagram</a></li><li><a href="#" rel="noopener">Facebook</a></li><li><a href="#" rel="noopener">YouTube</a></li></ul></nav>
+  </footer>
+  <div class="footer-bottom">© 2024 シーバンス / Seavans Dive Guide. JUDF認定ショップ. All rights reserved.</div>
+
+  <script>
+    const burger = document.getElementById('navBurger');
+    const links  = document.getElementById('navLinks');
+    burger.addEventListener('click', () => {
+      const open = links.classList.toggle('is-open');
+      burger.setAttribute('aria-expanded', open);
+      burger.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+    });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      links.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+    }));
+  </script>
+</body>
+</html>

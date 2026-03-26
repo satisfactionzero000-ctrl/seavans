@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ショップ紹介 | シーバンス — JUDF認定ダイビングショップ 伊豆・湯河原</title>
+  <meta name="description" content="シーバンスのショップ紹介ページ。代表ガイド上田剛史のプロフィール、JUDF認定資格・潜水士免許、ショップの理念・歴史をご紹介します。">
+  <meta name="keywords" content="シーバンス,ショップ紹介,JUDF,潜水士,インストラクター,伊豆ダイビング,湯河原">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://seavans.jp/about.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://seavans.jp/about.html">
+  <meta property="og:title" content="ショップ紹介 | シーバンス">
+  <meta property="og:description" content="シーバンスのショップ紹介。代表インストラクターのプロフィール・資格・理念。">
+  <meta property="og:image" content="https://seavans.jp/images/og-about.jpg">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="シーバンス">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/seavans.css">
+  <style>
+    /* ── PROFILE SPLIT ── */
+    .profile-split {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 4rem;
+      align-items: start;
+      padding: 5rem 3rem;
+    }
+    .profile-photo {
+      background: linear-gradient(145deg, var(--navy), var(--blue));
+      border-radius: 2px;
+      height: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .profile-photo::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--blue), var(--sky));
+    }
+    .profile-content { padding-top: 0.5rem; }
+    .profile-content h2 { margin-bottom: 1.2rem; }
+    .profile-name {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 0.2rem;
+    }
+    .profile-role {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--sky);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .profile-content p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+    }
+
+    /* ── FACTS GRID ── */
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      margin-top: 2.5rem;
+    }
+    .fact-item {
+      background: var(--white);
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+    .fact-num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .fact-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    /* ── CERTS ── */
+    .cert-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .cert-card {
+      background: var(--white);
+      border-top: 3px solid var(--blue);
+      padding: 1.8rem;
+    }
+    .cert-card-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .cert-card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .cert-card-body { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── TIMELINE ── */
+    .timeline { margin-top: 2.5rem; position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 8px; bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+    .tl-item { position: relative; margin-bottom: 2.5rem; }
+    .tl-dot {
+      position: absolute;
+      left: -2.35rem;
+      top: 4px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--sky);
+      border: 2px solid var(--white);
+      outline: 2px solid var(--sky);
+    }
+    .tl-year { font-size: 0.75rem; font-weight: 700; color: var(--sky); letter-spacing: 0.1em; margin-bottom: 0.3rem; }
+    .tl-title { font-size: 1rem; font-weight: 800; color: var(--navy); margin-bottom: 0.3rem; }
+    .tl-body { font-size: 0.87rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── PHILOSOPHY ── */
+    .philosophy {
+      background: var(--navy);
+      padding: 5rem 3rem;
+      text-align: center;
+    }
+    .philosophy blockquote {
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.6;
+      max-width: 700px;
+      margin: 0 auto 1.5rem;
+      letter-spacing: -0.01em;
+    }
+    .philosophy cite {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+      font-style: normal;
+      letter-spacing: 0.1em;
+    }
+
+    @media (max-width: 900px) {
+      .profile-split { grid-template-columns: 1fr; gap: 2rem; padding: 3.5rem 1.5rem; }
+      .profile-photo { height: 260px; }
+      .facts-grid { grid-template-columns: repeat(2, 1fr); }
+      .cert-cards { grid-template-columns: 1fr; }
+      .philosophy { padding: 3.5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="site-nav" aria-label="メインナビゲーション">
+      <a href="index.html" class="nav-logo">SEA<span>VANS</span></a>
+      <button class="nav-burger" id="navBurger" aria-label="メニューを開く" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks" role="list">
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="about.html" aria-current="page">ショップ紹介</a></li>
+        <li><a href="dive-sites.html">ダイブサイト</a></li>
+        <li><a href="services.html">サービス・料金</a></li>
+        <li><a href="gallery.html">ギャラリー</a></li>
+        <li><a href="contact.html">お問い合わせ</a></li>
+        <li><a href="contact.html" class="nav-cta">今すぐ予約</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-hero">
+      <div class="eyebrow">About Seavans</div>
+      <h1>ショップ紹介</h1>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="profile-split container" style="max-width:1100px; margin:0 auto;">
+      <div class="profile-photo" role="img" aria-label="代表ガイド 上田剛史の写真">🤿</div>
+      <div class="profile-content">
+        <div class="eyebrow-label">代表ガイド</div>
+        <div class="profile-name">上田 剛史</div>
+        <div class="profile-role">JUDF公認インストラクター / 潜水士 / 代表</div>
+        <p>神奈川県出身。20代で伊豆の海に魅了され、プロを志してJUDF公認インストラクター資格を取得。以来20年以上にわたり伊豆の海を案内し続けています。</p>
+        <p>「海はいつも新しい顔を見せてくれる」という信念のもと、安全を最優先にしながらも、お客様が最大限に伊豆の海の魅力を体感できるようなガイドスタイルを心がけています。</p>
+        <p>JUDF公認インストラクターに加え、国家資格である潜水士免許も保有。初心者から経験者まで幅広いレベルのダイバーに対応します。</p>
+        <div class="cert-row">
+          <span class="cert-tag">JUDF公認インストラクター</span>
+          <span class="cert-tag">潜水士免許</span>
+          <span class="cert-tag">救急救命士</span>
+          <span class="cert-tag">500本以上のガイド実績</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FACTS -->
+    <section class="section-sm section-bg-pale">
+      <div class="container">
+        <div class="facts-grid">
+          <div class="fact-item"><div class="fact-num">500+</div><div class="fact-label">年間ガイドダイブ数</div></div>
+          <div class="fact-item"><div class="fact-num">20年</div><div class="fact-label">ダイビング経験</div></div>
+          <div class="fact-item"><div class="fact-num">98%</div><div class="fact-label">顧客満足度</div></div>
+          <div class="fact-item"><div class="fact-num">2014</div><div class="fact-label">設立年</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="section">
+      <div class="container">
+        <div class="eyebrow-label">Certifications</div>
+        <h2 class="section-title">資格・認定</h2>
+        <div class="cert-cards">
+          <div class="cert-card">
+            <div class="cert-card-icon">🏅</div>
+            <div class="cert-card-title">JUDF公認インストラクター</div>
+            <p class="cert-card-body">日本水中ダイビング連盟（JUDF）公認のインストラクター資格。安全基準・指導技術ともに最高水準を維持しています。</p>
+          </div>
+          <div class="cert-card">
+            <div class="cert-card-icon">🚑</div>
+            <div class="cert-card-title">救急救命士</div>
+            <p class="cert-card-body">水中・陸上での緊急事態に備えた救急救命士資格を取得。すべてのダイブで安全装備を完備しています。</p>
+          </div>
+          <div class="cert-card">
+            <div class="cert-card-icon">⚓</div>
+            <div class="cert-card-title">潜水士免許（国家資格）</div>
+            <p class="cert-card-body">国土交通省が定める潜水士国家資格を取得。法令に基づく高い安全基準のもとダイビング活動を行っています。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="section section-bg-pale">
+      <div class="container">
+        <div class="eyebrow-label">History</div>
+        <h2 class="section-title">歩み</h2>
+        <div style="max-width:600px;">
+          <div class="timeline">
+            <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2000</div><div class="tl-title">ダイビングとの出会い</div><p class="tl-body">伊豆で初めてダイビングを体験。その美しさに魅了され、プロを目指すことを決意。翌年より本格的に伊豆の海に通い始める。</p></div>
+            <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2004</div><div class="tl-title">JUDF・潜水士資格取得</div><p class="tl-body">JUDF公認インストラクター資格および国家資格の潜水士免許を取得。伊豆のダイビングショップでガイド業務をスタート。</p></div>
+            <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2012</div><div class="tl-title">独立・伊豆全域で活動</div><p class="tl-body">フリーインストラクターとして独立。大瀬崎・IOP・琴が浜・神子元島など伊豆全域でガイドを行う。</p></div>
+            <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2016</div><div class="tl-title">シーバンス設立</div><p class="tl-body">「海を、もっと大きく」をモットーに湯河原でシーバンスを設立。JUDF認定ショップとして認可を受ける。</p></div>
+            <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2024</div><div class="tl-title">設立8周年・さらなる挑戦へ</div><p class="tl-body">年間500本以上のガイドダイブを達成。多くのダイバーに伊豆の海を案内し続けています。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHILOSOPHY -->
+    <div class="philosophy">
+      <blockquote>「海は誰にでも開かれている。<br>大切なのは、正しい知識と信頼できるガイドだ。」</blockquote>
+      <cite>— 上田 剛史 / シーバンス代表</cite>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-section">
+      <div class="cta-text">
+        <div class="cta-title">シーバンスと一緒に、海へ。</div>
+        <div class="cta-sub">まずはお気軽にお問い合わせください。</div>
+      </div>
+      <a href="contact.html" class="btn btn-orange">お問い合わせ・予約 →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <a href="index.html" class="footer-brand">SEA<span>VANS</span></a>
+      <p class="footer-info">〒259-0301 神奈川県足柄下郡湯河原町中央1丁目10-2<br>TEL: 0465-XX-XXXX<br>JUDF認定ダイビングショップ</p>
+    </div>
+    <nav aria-label="フッターナビ1"><div class="footer-heading">ページ</div><ul><li><a href="index.html">ホーム</a></li><li><a href="about.html">ショップ紹介</a></li><li><a href="dive-sites.html">ダイブサイト</a></li><li><a href="services.html">サービス・料金</a></li></ul></nav>
+    <nav aria-label="フッターナビ2"><div class="footer-heading">サポート</div><ul><li><a href="services.html#how">予約方法</a></li><li><a href="services.html#faq">よくある質問</a></li><li><a href="contact.html">アクセス</a></li><li><a href="contact.html">お問い合わせ</a></li></ul></nav>
+    <nav aria-label="SNS"><div class="footer-heading">Follow Us</div><ul><li><a href="#" rel="noopener">Instagram</a></li><li><a href="#" rel="noopener">Facebook</a></li><li><a href="#" rel="noopener">YouTube</a></li></ul></nav>
+  </footer>
+  <div class="footer-bottom">© 2024 シーバンス / Seavans Dive Guide. JUDF認定ショップ. All rights reserved.</div>
+
+  <script>
+    const burger = document.getElementById('navBurger');
+    const links  = document.getElementById('navLinks');
+    burger.addEventListener('click', () => {
+      const open = links.classList.toggle('is-open');
+      burger.setAttribute('aria-expanded', open);
+      burger.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+    });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      links.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+    }));
+  </script>
+</body>
+</html>

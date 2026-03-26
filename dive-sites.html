@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ダイブサイト | シーバンス — 伊豆のおすすめダイビングポイント</title>
+  <meta name="description" content="シーバンスがご案内する伊豆の厳選ダイブサイト一覧。大瀬崎・IOP（伊豆海洋公園）・琴が浜・富戸・神子元島・城ヶ崎など人気スポットを紹介。">
+  <meta name="keywords" content="伊豆ダイビングポイント,大瀬崎,IOP,伊豆海洋公園,琴が浜,神子元島,富戸,ダイブサイト">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://seavans.jp/dive-sites.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://seavans.jp/dive-sites.html">
+  <meta property="og:title" content="ダイブサイト | シーバンス">
+  <meta property="og:description" content="伊豆の厳選ダイブサイト一覧。大瀬崎・IOP・琴が浜・富戸・神子元島・城ヶ崎など多彩なポイント。">
+  <meta property="og:image" content="https://seavans.jp/images/og-sites.jpg">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="シーバンス">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/seavans.css">
+  <style>
+    /* ── FILTER BAR ── */
+    .filter-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 3rem;
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-right: 0.4rem; }
+    .filter-btn {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.4rem 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+
+    /* ── SITES GRID ── */
+    .sites-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .site-card {
+      background: var(--white);
+      border-bottom: 3px solid transparent;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+    .site-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(13,46,66,0.1);
+      border-bottom-color: var(--sky);
+    }
+    .site-thumb {
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+    }
+    .site-level {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      background: rgba(13,46,66,0.82);
+      color: var(--white);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+    }
+    .site-region {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      background: rgba(74,159,196,0.85);
+      color: var(--white);
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 4px 10px;
+    }
+    .site-body { padding: 1.5rem; }
+    .site-name { font-size: 1.1rem; font-weight: 900; color: var(--navy); margin-bottom: 0.35rem; }
+    .site-meta { font-size: 0.73rem; font-weight: 700; color: var(--sky); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .site-desc { font-size: 0.87rem; color: var(--muted); line-height: 1.65; margin-bottom: 1rem; }
+    .site-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .site-tag {
+      background: var(--pale);
+      color: var(--blue);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 3px 10px;
+    }
+
+    /* ── MAP ── */
+    .map-placeholder {
+      background: linear-gradient(145deg, #0f2e42, #1a5c8a);
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+    }
+    .map-placeholder .map-icon { font-size: 3rem; }
+
+    @media (max-width: 900px) {
+      .filter-bar { padding: 1rem 1.5rem; }
+      .sites-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .sites-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="site-nav" aria-label="メインナビゲーション">
+      <a href="index.html" class="nav-logo">SEA<span>VANS</span></a>
+      <button class="nav-burger" id="navBurger" aria-label="メニューを開く" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks" role="list">
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="about.html">ショップ紹介</a></li>
+        <li><a href="dive-sites.html" aria-current="page">ダイブサイト</a></li>
+        <li><a href="services.html">サービス・料金</a></li>
+        <li><a href="gallery.html">ギャラリー</a></li>
+        <li><a href="contact.html">お問い合わせ</a></li>
+        <li><a href="contact.html" class="nav-cta">今すぐ予約</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-hero">
+      <div class="eyebrow">Dive Sites</div>
+      <h1>ダイブサイト</h1>
+    </div>
+
+    <!-- FILTER -->
+    <div class="filter-bar" role="navigation" aria-label="エリアフィルター">
+      <span class="filter-label">エリア:</span>
+      <button class="filter-btn active">すべて</button>
+      <button class="filter-btn">沼津エリア</button>
+      <button class="filter-btn">伊東エリア</button>
+      <button class="filter-btn">下田エリア</button>
+      <button class="filter-btn">レベル: 初心者OK</button>
+      <button class="filter-btn">ナイトダイブ対応</button>
+    </div>
+
+    <!-- SITES -->
+    <section class="section">
+      <div class="container">
+        <div class="eyebrow-label">All Spots</div>
+        <h2 class="section-title">厳選<span>ダイブサイト</span>一覧</h2>
+        <div class="sites-grid">
+          <article class="site-card">
+            <div class="site-thumb th-1">🐠<div class="site-level">初心者OK</div><div class="site-region">沼津エリア</div></div>
+            <div class="site-body">
+              <div class="site-name">大瀬崎</div>
+              <div class="site-meta">水深 5–30m · 視界 10–25m</div>
+              <p class="site-desc">伊豆を代表する名スポット。湾内は穏やかで初心者にも最適。外海はドリフトダイブや地形ダイブも楽しめ、あらゆるレベルに対応できる伊豆随一の人気ポイント。</p>
+              <div class="site-tags"><span class="site-tag">初心者OK</span><span class="site-tag">ドリフト</span><span class="site-tag">地形</span></div>
+            </div>
+          </article>
+          <article class="site-card">
+            <div class="site-thumb th-2">🦑<div class="site-level">全レベル</div><div class="site-region">伊東エリア</div></div>
+            <div class="site-body">
+              <div class="site-name">IOP（伊豆海洋公園）</div>
+              <div class="site-meta">水深 5–25m · 視界 15–30m</div>
+              <p class="site-desc">透明度が高く魚影の濃い伊豆屈指の人気スポット。地形も豊かでウミウシ・ハナタツなどマクロ生物の宝庫。中級者以上にはワイドも楽しめる。</p>
+              <div class="site-tags"><span class="site-tag">マクロ</span><span class="site-tag">地形</span><span class="site-tag">全レベル</span></div>
+            </div>
+          </article>
+          <article class="site-card">
+            <div class="site-thumb th-3">🐡<div class="site-level">初心者OK</div><div class="site-region">下田エリア</div></div>
+            <div class="site-body">
+              <div class="site-name">琴が浜</div>
+              <div class="site-meta">水深 5–20m · 視界 15–25m</div>
+              <p class="site-desc">伊豆南部の隠れた名所。ダイナミックな地形とソフトコーラルが美しく、ナイトダイブでは甲殻類や夜行性の生物が活発に動き回る。</p>
+              <div class="site-tags"><span class="site-tag">地形</span><span class="site-tag">ソフトコーラル</span><span class="site-tag">ナイト対応</span></div>
+            </div>
+          </article>
+          <article class="site-card">
+            <div class="site-thumb th-4">🦀<div class="site-level">初心者OK</div><div class="site-region">伊東エリア</div></div>
+            <div class="site-body">
+              <div class="site-name">富戸</div>
+              <div class="site-meta">水深 5–25m · 視界 10–20m</div>
+              <p class="site-desc">ハナタツ・ウミウシの宝庫としてマクロ派ダイバーに絶大な人気。穏やかなエントリーで初心者にも優しく、年間を通じて様々な生物と出会える。</p>
+              <div class="site-tags"><span class="site-tag">ハナタツ</span><span class="site-tag">ウミウシ</span><span class="site-tag">マクロ</span></div>
+            </div>
+          </article>
+          <article class="site-card">
+            <div class="site-thumb th-5">🦈<div class="site-level">上級者向け</div><div class="site-region">下田エリア</div></div>
+            <div class="site-body">
+              <div class="site-name">神子元島</div>
+              <div class="site-meta">水深 15–40m · 視界 20–40m</div>
+              <p class="site-desc">ハンマーヘッドシャークの群れで世界的に有名な伊豆最高峰のダイブサイト。強い流れとドリフトダイブが必須のため上級者限定。</p>
+              <div class="site-tags"><span class="site-tag">ハンマーヘッド</span><span class="site-tag">ドリフト</span><span class="site-tag">上級者向け</span></div>
+            </div>
+          </article>
+          <article class="site-card">
+            <div class="site-thumb th-6">🌊<div class="site-level">中級以上</div><div class="site-region">伊東エリア</div></div>
+            <div class="site-body">
+              <div class="site-name">城ヶ崎</div>
+              <div class="site-meta">水深 5–30m · 視界 10–25m</div>
+              <p class="site-desc">溶岩地形が生み出した洞窟・トンネル・アーチが次々と現れる地形ダイブの名所。独特の景観は伊豆の中でもひときわ異彩を放つ。</p>
+              <div class="site-tags"><span class="site-tag">洞窟</span><span class="site-tag">アーチ</span><span class="site-tag">地形</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAP -->
+    <section class="section section-bg-pale">
+      <div class="container">
+        <div class="eyebrow-label">Map</div>
+        <h2 class="section-title">エリア<span>マップ</span></h2>
+        <div class="map-placeholder" role="img" aria-label="伊豆半島のダイブサイトマップ">
+          <div class="map-icon">🗺️</div>
+          <div>伊豆半島 — ダイブサイトマップ</div>
+          <div style="font-size:0.78rem; opacity:0.6;">（実装時はGoogle Maps埋め込み予定）</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta-section">
+      <div class="cta-text">
+        <div class="cta-title">気になるスポットはありましたか？</div>
+        <div class="cta-sub">ご希望のポイントを気軽にご相談ください。</div>
+      </div>
+      <a href="contact.html" class="btn btn-orange">ガイドに相談する →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <a href="index.html" class="footer-brand">SEA<span>VANS</span></a>
+      <p class="footer-info">〒259-0301 神奈川県足柄下郡湯河原町中央1丁目10-2<br>TEL: 0465-XX-XXXX<br>JUDF認定ダイビングショップ</p>
+    </div>
+    <nav aria-label="フッターナビ1"><div class="footer-heading">ページ</div><ul><li><a href="index.html">ホーム</a></li><li><a href="about.html">ショップ紹介</a></li><li><a href="dive-sites.html">ダイブサイト</a></li><li><a href="services.html">サービス・料金</a></li></ul></nav>
+    <nav aria-label="フッターナビ2"><div class="footer-heading">サポート</div><ul><li><a href="services.html#how">予約方法</a></li><li><a href="services.html#faq">よくある質問</a></li><li><a href="contact.html">アクセス</a></li><li><a href="contact.html">お問い合わせ</a></li></ul></nav>
+    <nav aria-label="SNS"><div class="footer-heading">Follow Us</div><ul><li><a href="#" rel="noopener">Instagram</a></li><li><a href="#" rel="noopener">Facebook</a></li><li><a href="#" rel="noopener">YouTube</a></li></ul></nav>
+  </footer>
+  <div class="footer-bottom">© 2024 シーバンス / Seavans Dive Guide. JUDF認定ショップ. All rights reserved.</div>
+
+  <script>
+    const burger = document.getElementById('navBurger');
+    const links  = document.getElementById('navLinks');
+    burger.addEventListener('click', () => {
+      const open = links.classList.toggle('is-open');
+      burger.setAttribute('aria-expanded', open);
+      burger.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+    });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      links.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+    }));
+  </script>
+</body>
+</html>

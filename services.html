@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>サービス・料金 | シーバンス — 体験ダイビング・ライセンス取得・ガイドダイブ</title>
+  <meta name="description" content="シーバンスのサービス・料金一覧。体験ダイビング¥12,000〜、JUDFライセンス¥55,000〜、ガイドダイブ¥18,000〜。伊豆・湯河原のJUDF認定ショップ。">
+  <meta name="keywords" content="体験ダイビング料金,JUDFライセンス,ガイドダイブ,ナイトダイビング,伊豆ダイビング料金,湯河原ダイビング">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://seavans.jp/services.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://seavans.jp/services.html">
+  <meta property="og:title" content="サービス・料金 | シーバンス">
+  <meta property="og:description" content="体験ダイビング・ライセンス取得・ガイドダイブなどのコースと料金一覧。">
+  <meta property="og:image" content="https://seavans.jp/images/og-services.jpg">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="シーバンス">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/seavans.css">
+  <style>
+    /* ── PRICING CARDS ── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .price-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      padding: 2rem;
+      transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+    }
+    .price-card:hover {
+      border-color: var(--sky);
+      box-shadow: 0 8px 28px rgba(13,46,66,0.1);
+      transform: translateY(-4px);
+    }
+    .price-card.featured {
+      border-color: var(--blue);
+      position: relative;
+    }
+    .price-card.featured::before {
+      content: '人気No.1';
+      position: absolute;
+      top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--blue);
+      color: var(--white);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 14px;
+      white-space: nowrap;
+    }
+    .price-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .price-name { font-size: 1.05rem; font-weight: 800; color: var(--navy); margin-bottom: 0.3rem; }
+    .price-amount { font-size: 1.8rem; font-weight: 900; color: var(--blue); letter-spacing: -0.03em; margin-bottom: 0.3rem; }
+    .price-amount small { font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+    .price-duration { font-size: 0.78rem; color: var(--muted); margin-bottom: 1rem; }
+    .price-list { list-style: none; border-top: 1px solid var(--border); padding-top: 1rem; }
+    .price-list li {
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 0.4rem 0;
+      display: flex;
+      gap: 0.5rem;
+      align-items: flex-start;
+      line-height: 1.5;
+    }
+    .price-list li::before { content: '✓'; color: var(--sky); font-weight: 700; flex-shrink: 0; }
+
+    /* ── HOW TO BOOK ── */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 2.5rem;
+      position: relative;
+    }
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 28px; left: calc(12.5% + 20px); right: calc(12.5% + 20px);
+      height: 2px;
+      background: var(--border);
+    }
+    .step-item { text-align: center; padding: 0 1rem; }
+    .step-num {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 1.1rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      position: relative;
+      z-index: 1;
+    }
+    .step-title { font-size: 0.95rem; font-weight: 800; color: var(--navy); margin-bottom: 0.5rem; }
+    .step-body { font-size: 0.83rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── FAQ ── */
+    .faq-list { margin-top: 2rem; }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 1.2rem 0;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .faq-q::after { content: '+'; font-size: 1.4rem; color: var(--sky); flex-shrink: 0; transition: transform 0.25s; }
+    .faq-q[aria-expanded="true"]::after { transform: rotate(45deg); }
+    .faq-a {
+      display: none;
+      padding: 0 0 1.2rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .faq-a.is-open { display: block; }
+
+    @media (max-width: 900px) {
+      .pricing-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+      .steps-grid::before { display: none; }
+    }
+    @media (max-width: 480px) {
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="site-nav" aria-label="メインナビゲーション">
+      <a href="index.html" class="nav-logo">SEA<span>VANS</span></a>
+      <button class="nav-burger" id="navBurger" aria-label="メニューを開く" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks" role="list">
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="about.html">ショップ紹介</a></li>
+        <li><a href="dive-sites.html">ダイブサイト</a></li>
+        <li><a href="services.html" aria-current="page">サービス・料金</a></li>
+        <li><a href="gallery.html">ギャラリー</a></li>
+        <li><a href="contact.html">お問い合わせ</a></li>
+        <li><a href="contact.html" class="nav-cta">今すぐ予約</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-hero">
+      <div class="eyebrow">Services &amp; Pricing</div>
+      <h1>サービス・料金</h1>
+    </div>
+
+    <!-- PRICING -->
+    <section class="section">
+      <div class="container">
+        <div class="eyebrow-label">Courses</div>
+        <h2 class="section-title">コース・<span>料金一覧</span></h2>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div class="price-icon">🌊</div>
+            <div class="price-name">体験ダイビング</div>
+            <div class="price-amount">¥12,000<small>/人〜</small></div>
+            <div class="price-duration">所要時間: 約3時間</div>
+            <ul class="price-list">
+              <li>器材レンタル込み</li>
+              <li>インストラクター1名付き</li>
+              <li>水中写真撮影（オプション）</li>
+              <li>保険料込み</li>
+            </ul>
+          </article>
+          <article class="price-card featured">
+            <div class="price-icon">📋</div>
+            <div class="price-name">JUDFオープンウォーター</div>
+            <div class="price-amount">¥55,000<small>/人〜</small></div>
+            <div class="price-duration">所要日数: 3〜4日間</div>
+            <ul class="price-list">
+              <li>JUDF公認ライセンス取得</li>
+              <li>学科・プール・海洋実習</li>
+              <li>テキスト・器材レンタル込み</li>
+              <li>認定カード発行</li>
+              <li>卒業後のファンダイブ割引</li>
+            </ul>
+          </article>
+          <article class="price-card">
+            <div class="price-icon">🗺️</div>
+            <div class="price-name">ファンダイブ（2ダイブ）</div>
+            <div class="price-amount">¥18,000<small>/人〜</small></div>
+            <div class="price-duration">所要時間: 約5時間</div>
+            <ul class="price-list">
+              <li>JUDF C-カード以上</li>
+              <li>器材レンタル込み</li>
+              <li>ガイド料込み</li>
+              <li>ログ付け対応</li>
+            </ul>
+          </article>
+          <article class="price-card">
+            <div class="price-icon">🌙</div>
+            <div class="price-name">ナイトダイビング</div>
+            <div class="price-amount">¥22,000<small>/人〜</small></div>
+            <div class="price-duration">所要時間: 約3時間（夜間）</div>
+            <ul class="price-list">
+              <li>JUDF C-カード以上</li>
+              <li>水中ライト貸出込み</li>
+              <li>少人数制（最大4名）</li>
+              <li>蛍光サンゴ観察</li>
+            </ul>
+          </article>
+          <article class="price-card">
+            <div class="price-icon">📷</div>
+            <div class="price-name">水中フォト同行</div>
+            <div class="price-amount">¥8,000<small>/回〜</small></div>
+            <div class="price-duration">ダイブプランに追加</div>
+            <ul class="price-list">
+              <li>プロカメラマン同行</li>
+              <li>水中一眼写真撮影</li>
+              <li>データ当日渡し</li>
+              <li>SNS用リサイズ済み</li>
+            </ul>
+          </article>
+          <article class="price-card">
+            <div class="price-icon">👨‍👩‍👧</div>
+            <div class="price-name">プライベートチャーター</div>
+            <div class="price-amount">¥35,000<small>/グループ〜</small></div>
+            <div class="price-duration">1〜6名 / 終日</div>
+            <ul class="price-list">
+              <li>貸切ガイドダイブ</li>
+              <li>日程・行程カスタム</li>
+              <li>送迎サービス対応</li>
+              <li>お弁当・昼食オプション</li>
+            </ul>
+          </article>
+        </div>
+        <p style="margin-top:1.5rem; font-size:0.8rem; color:var(--muted);">※ 料金は1名様からの目安です。税込み表示。詳細はお問い合わせください。</p>
+      </div>
+    </section>
+
+    <!-- HOW TO BOOK -->
+    <section class="section section-bg-pale" id="how">
+      <div class="container">
+        <div class="eyebrow-label">How to Book</div>
+        <h2 class="section-title">ご予約の<span>流れ</span></h2>
+        <div class="steps-grid">
+          <div class="step-item"><div class="step-num">1</div><div class="step-title">お問い合わせ</div><p class="step-body">フォーム・電話・LINEからご希望の日程・コースをお知らせください。</p></div>
+          <div class="step-item"><div class="step-num">2</div><div class="step-title">内容確認</div><p class="step-body">スタッフよりご連絡。ご要望に合わせたプランをご提案します。</p></div>
+          <div class="step-item"><div class="step-num">3</div><div class="step-title">予約確定</div><p class="step-body">内容をご確認後、予約確定メールをお送りします。</p></div>
+          <div class="step-item"><div class="step-num">4</div><div class="step-title">当日集合</div><p class="step-body">集合場所・時間はご予約後にご案内。当日は手ぶらでOKです！</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container" style="max-width:720px;">
+        <div class="eyebrow-label">FAQ</div>
+        <h2 class="section-title">よくある<span>質問</span></h2>
+        <div class="faq-list" role="list">
+          <div class="faq-item" role="listitem">
+            <button class="faq-q" aria-expanded="false" aria-controls="faq1">泳げなくても体験ダイビングはできますか？</button>
+            <div class="faq-a" id="faq1">はい、泳げない方でも体験ダイビングはご参加いただけます。インストラクターがマンツーマンでサポートしますので、安心してご参加ください。</div>
+          </div>
+          <div class="faq-item" role="listitem">
+            <button class="faq-q" aria-expanded="false" aria-controls="faq2">子どもは何歳から参加できますか？</button>
+            <div class="faq-a" id="faq2">体験ダイビングは10歳から、JUDFライセンス取得は15歳からご参加いただけます。10〜14歳のお子様は保護者の同伴が必要です。</div>
+          </div>
+          <div class="faq-item" role="listitem">
+            <button class="faq-q" aria-expanded="false" aria-controls="faq3">器材は持参する必要がありますか？</button>
+            <div class="faq-a" id="faq3">器材はすべてシーバンスで用意しております。手ぶらでお越しいただけます。マイ器材をお持ちの方はご持参いただいても構いません。</div>
+          </div>
+          <div class="faq-item" role="listitem">
+            <button class="faq-q" aria-expanded="false" aria-controls="faq4">天気が悪い場合はどうなりますか？</button>
+            <div class="faq-a" id="faq4">荒天の場合は安全を最優先に中止または日程変更いたします。中止の場合は料金を全額ご返金、日程変更の場合はキャンセル料はいただきません。</div>
+          </div>
+          <div class="faq-item" role="listitem">
+            <button class="faq-q" aria-expanded="false" aria-controls="faq5">英語でのガイドは対応していますか？</button>
+            <div class="faq-a" id="faq5">はい、英語でのガイドに対応しております。ご予約時にお申し付けください。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta-section">
+      <div class="cta-text">
+        <div class="cta-title">ご不明な点はお気軽に。</div>
+        <div class="cta-sub">まずはお問い合わせからどうぞ。</div>
+      </div>
+      <a href="contact.html" class="btn btn-orange">予約・お問い合わせ →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <a href="index.html" class="footer-brand">SEA<span>VANS</span></a>
+      <p class="footer-info">〒259-0301 神奈川県足柄下郡湯河原町中央1丁目10-2<br>TEL: 0465-XX-XXXX<br>JUDF認定ダイビングショップ</p>
+    </div>
+    <nav aria-label="フッターナビ1"><div class="footer-heading">ページ</div><ul><li><a href="index.html">ホーム</a></li><li><a href="about.html">ショップ紹介</a></li><li><a href="dive-sites.html">ダイブサイト</a></li><li><a href="services.html">サービス・料金</a></li></ul></nav>
+    <nav aria-label="フッターナビ2"><div class="footer-heading">サポート</div><ul><li><a href="#how">予約方法</a></li><li><a href="#faq">よくある質問</a></li><li><a href="contact.html">アクセス</a></li><li><a href="contact.html">お問い合わせ</a></li></ul></nav>
+    <nav aria-label="SNS"><div class="footer-heading">Follow Us</div><ul><li><a href="#" rel="noopener">Instagram</a></li><li><a href="#" rel="noopener">Facebook</a></li><li><a href="#" rel="noopener">YouTube</a></li></ul></nav>
+  </footer>
+  <div class="footer-bottom">© 2024 シーバンス / Seavans Dive Guide. JUDF認定ショップ. All rights reserved.</div>
+
+  <script>
+    const burger = document.getElementById('navBurger');
+    const links  = document.getElementById('navLinks');
+    burger.addEventListener('click', () => {
+      const open = links.classList.toggle('is-open');
+      burger.setAttribute('aria-expanded', open);
+      burger.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+    });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      links.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+    }));
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        document.querySelectorAll('.faq-q').forEach(b => { b.setAttribute('aria-expanded', 'false'); document.getElementById(b.getAttribute('aria-controls')).classList.remove('is-open'); });
+        if (!open) { btn.setAttribute('aria-expanded', 'true'); document.getElementById(btn.getAttribute('aria-controls')).classList.add('is-open'); }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お問い合わせ・予約 | シーバンス — 伊豆・湯河原ダイビングショップ</title>
+  <meta name="description" content="シーバンスへのお問い合わせ・ダイビング予約はこちら。伊豆（大瀬崎・IOP・琴が浜）のダイビングツアーのご相談をお気軽にどうぞ。">
+  <meta name="keywords" content="ダイビング予約,伊豆ダイビング予約,湯河原ダイビング,シーバンス連絡先,大瀬崎予約">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://seavans.jp/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://seavans.jp/contact.html">
+  <meta property="og:title" content="お問い合わせ・予約 | シーバンス">
+  <meta property="og:description" content="シーバンスへのダイビング予約・お問い合わせ。伊豆（大瀬崎・IOP・琴が浜）のツアー相談を受付中。">
+  <meta property="og:image" content="https://seavans.jp/images/og-contact.jpg">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="シーバンス">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/seavans.css">
+  <style>
+    /* ── CONTACT LAYOUT ── */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    /* ── FORM ── */
+    .contact-form .form-group {
+      margin-bottom: 1.4rem;
+    }
+    .contact-form label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.03em;
+    }
+    .contact-form label .req {
+      color: var(--orange);
+      margin-left: 0.25rem;
+    }
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      width: 100%;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      padding: 0.75rem 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .contact-form input:focus,
+    .contact-form select:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(74,159,196,0.15);
+    }
+    .contact-form select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234a6070' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+    .contact-form textarea {
+      resize: vertical;
+      min-height: 140px;
+      line-height: 1.65;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-submit {
+      margin-top: 0.5rem;
+    }
+    .form-submit .btn {
+      width: 100%;
+      text-align: center;
+      font-size: 1rem;
+      padding: 1rem;
+    }
+    .form-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.8rem;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    /* ── INFO PANEL ── */
+    .info-card {
+      background: var(--navy);
+      color: var(--white);
+      padding: 2.5rem;
+    }
+    .info-card-title {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--sky);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      font-size: 0.75rem;
+    }
+    .info-item {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+      align-items: flex-start;
+    }
+    .info-item:last-child { margin-bottom: 0; }
+    .info-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(74,159,196,0.2);
+      border: 1px solid rgba(74,159,196,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .info-text-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.2rem;
+    }
+    .info-text-val {
+      font-size: 0.9rem;
+      color: var(--white);
+      line-height: 1.5;
+    }
+
+    /* hours table */
+    .hours-table {
+      width: 100%;
+      margin-top: 1.5rem;
+      border-collapse: collapse;
+    }
+    .hours-table td {
+      padding: 0.45rem 0;
+      font-size: 0.82rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .hours-table td:last-child { text-align: right; color: var(--sky); font-weight: 700; }
+
+    /* ── MAP ── */
+    .map-box {
+      background: linear-gradient(145deg, #0f2e42, #1a5c8a);
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.8rem;
+      color: rgba(255,255,255,0.65);
+      font-size: 0.88rem;
+      margin-top: 2rem;
+    }
+    .map-box .map-icon { font-size: 2.5rem; }
+
+    /* ── SNS ROW ── */
+    .sns-row {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .sns-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.72);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .sns-btn:hover {
+      background: rgba(74,159,196,0.2);
+      color: var(--white);
+    }
+
+    /* ── FAQ mini ── */
+    .faq-mini { margin-top: 3rem; }
+    .faq-mini-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-mini-q {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      padding: 1rem 0;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .faq-mini-q .arrow {
+      font-size: 0.75rem;
+      color: var(--sky);
+      transition: transform 0.25s;
+      flex-shrink: 0;
+    }
+    .faq-mini-item.is-open .faq-mini-q .arrow { transform: rotate(180deg); }
+    .faq-mini-a {
+      display: none;
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.7;
+      padding-bottom: 1rem;
+    }
+    .faq-mini-item.is-open .faq-mini-a { display: block; }
+
+    @media (max-width: 900px) {
+      .contact-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="site-nav" aria-label="メインナビゲーション">
+      <a href="index.html" class="nav-logo">SEA<span>VANS</span></a>
+      <button class="nav-burger" id="navBurger" aria-label="メニューを開く" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks" role="list">
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="about.html">ショップ紹介</a></li>
+        <li><a href="dive-sites.html">ダイブサイト</a></li>
+        <li><a href="services.html">サービス・料金</a></li>
+        <li><a href="gallery.html">ギャラリー</a></li>
+        <li><a href="contact.html" aria-current="page">お問い合わせ</a></li>
+        <li><a href="contact.html" class="nav-cta">今すぐ予約</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-hero">
+      <div class="eyebrow">Contact & Booking</div>
+      <h1>お問い合わせ・予約</h1>
+    </div>
+
+    <!-- MAIN CONTACT -->
+    <section class="section">
+      <div class="container">
+        <div class="contact-wrap">
+          <!-- FORM -->
+          <div>
+            <div class="eyebrow-label">Booking Form</div>
+            <h2 class="section-title" style="margin-bottom: 2rem;">ご予約・<span>お問い合わせ</span></h2>
+
+            <form class="contact-form" action="#" method="post" novalidate aria-label="予約・お問い合わせフォーム">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">お名前<span class="req">*</span></label>
+                  <input type="text" id="name" name="name" placeholder="山田 太郎" required autocomplete="name">
+                </div>
+                <div class="form-group">
+                  <label for="kana">フリガナ</label>
+                  <input type="text" id="kana" name="kana" placeholder="ヤマダ タロウ" autocomplete="off">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="email">メールアドレス<span class="req">*</span></label>
+                  <input type="email" id="email" name="email" placeholder="example@email.com" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                  <label for="tel">電話番号</label>
+                  <input type="tel" id="tel" name="tel" placeholder="090-XXXX-XXXX" autocomplete="tel">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="service">ご希望のサービス<span class="req">*</span></label>
+                <select id="service" name="service" required>
+                  <option value="" disabled selected>選択してください</option>
+                  <option>体験ダイビング（1ダイブ）</option>
+                  <option>ファンダイビング（2ダイブ）</option>
+                  <option>ファンダイビング（3ダイブ）</option>
+                  <option>ナイトダイブ</option>
+                  <option>JUDFオープンウォーター講習</option>
+                  <option>JUDFアドバンスド講習</option>
+                  <option>スノーケリング</option>
+                  <option>その他・ご相談</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="date">ご希望日<span class="req">*</span></label>
+                  <input type="date" id="date" name="date" required>
+                </div>
+                <div class="form-group">
+                  <label for="pax">人数<span class="req">*</span></label>
+                  <select id="pax" name="pax" required>
+                    <option value="" disabled selected>人数</option>
+                    <option>1名</option>
+                    <option>2名</option>
+                    <option>3名</option>
+                    <option>4名</option>
+                    <option>5名以上</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="level">ダイビング経験</label>
+                <select id="level" name="level">
+                  <option value="" disabled selected>経験を選択（任意）</option>
+                  <option>初めて（体験のみ）</option>
+                  <option>オープンウォーター取得済み</option>
+                  <option>アドバンスド取得済み</option>
+                  <option>レスキュー以上</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="message">メッセージ・ご要望</label>
+                <textarea id="message" name="message" placeholder="ご希望のダイブサイト、アレルギーや特記事項などあればお書きください。"></textarea>
+              </div>
+              <div class="form-submit">
+                <button type="submit" class="btn btn-orange">予約リクエストを送る →</button>
+              </div>
+              <p class="form-note">通常24時間以内にメールにてご返信いたします。<br>お急ぎの場合はお電話（0465-XX-XXXX）へ直接ご連絡ください。</p>
+            </form>
+          </div>
+
+          <!-- INFO PANEL -->
+          <div>
+            <div class="info-card">
+              <div class="info-card-title">Shop Information</div>
+
+              <div class="info-item">
+                <div class="info-icon">📍</div>
+                <div>
+                  <div class="info-text-label">住所</div>
+                  <div class="info-text-val">〒259-0301<br>神奈川県足柄下郡湯河原町中央1丁目10-2</div>
+                </div>
+              </div>
+              <div class="info-item">
+                <div class="info-icon">📞</div>
+                <div>
+                  <div class="info-text-label">電話</div>
+                  <div class="info-text-val">0465-XX-XXXX</div>
+                </div>
+              </div>
+              <div class="info-item">
+                <div class="info-icon">✉️</div>
+                <div>
+                  <div class="info-text-label">メール</div>
+                  <div class="info-text-val">info@seavans.jp</div>
+                </div>
+              </div>
+              <div class="info-item">
+                <div class="info-icon">🏅</div>
+                <div>
+                  <div class="info-text-label">認定</div>
+                  <div class="info-text-val">JUDF認定ダイビングショップ</div>
+                </div>
+              </div>
+
+              <table class="hours-table" aria-label="営業時間">
+                <caption style="text-align:left; font-size:0.65rem; font-weight:700; color:rgba(255,255,255,0.38); letter-spacing:0.12em; text-transform:uppercase; padding-bottom:0.5rem;">営業時間</caption>
+                <tbody>
+                  <tr><td>月〜金</td><td>8:00 — 19:00</td></tr>
+                  <tr><td>土・日・祝</td><td>7:00 — 20:00</td></tr>
+                  <tr><td>年中無休</td><td>荒天時は要確認</td></tr>
+                </tbody>
+              </table>
+
+              <div class="sns-row">
+                <a href="#" class="sns-btn" rel="noopener" aria-label="InstagramでシーバンスをFollow">📷 Instagram</a>
+                <a href="#" class="sns-btn" rel="noopener" aria-label="FacebookでシーバンスをFollow">👍 Facebook</a>
+                <a href="#" class="sns-btn" rel="noopener" aria-label="YouTubeでシーバンスを視聴">▶ YouTube</a>
+              </div>
+            </div>
+
+            <div class="map-box" role="img" aria-label="シーバンスの地図（湯河原）">
+              <div class="map-icon">🗺️</div>
+              <div>湯河原町中央 — アクセスマップ</div>
+              <div style="font-size:0.75rem; opacity:0.55;">（実装時はGoogle Maps埋め込み予定）</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ MINI -->
+        <div class="faq-mini" aria-label="よくある質問">
+          <div class="eyebrow-label" style="margin-top: 4rem; margin-bottom: 1rem;">FAQ</div>
+          <h2 class="section-title" style="margin-bottom: 2rem;">予約に関する<span>よくある質問</span></h2>
+
+          <div class="faq-mini-item">
+            <button class="faq-mini-q" aria-expanded="false">
+              <span>当日キャンセルはできますか？</span>
+              <span class="arrow">▼</span>
+            </button>
+            <div class="faq-mini-a" role="region">前日18時以降のキャンセルはキャンセル料（50%）が発生します。荒天による中止の場合は全額返金いたします。詳しくはご予約時にご案内します。</div>
+          </div>
+          <div class="faq-mini-item">
+            <button class="faq-mini-q" aria-expanded="false">
+              <span>初めてのダイビングでも大丈夫ですか？</span>
+              <span class="arrow">▼</span>
+            </button>
+            <div class="faq-mini-a" role="region">もちろんです！体験ダイビングコースは、泳げなくても参加可能です。水中でのサポートは専任ガイドが全力でお手伝いします。</div>
+          </div>
+          <div class="faq-mini-item">
+            <button class="faq-mini-q" aria-expanded="false">
+              <span>器材は持参する必要がありますか？</span>
+              <span class="arrow">▼</span>
+            </button>
+            <div class="faq-mini-a" role="region">レンタル器材を完備しているので持参不要です。ウェットスーツ・マスク・フィン等すべてご用意しています。水着さえあればOKです。</div>
+          </div>
+          <div class="faq-mini-item">
+            <button class="faq-mini-q" aria-expanded="false">
+              <span>子どもも参加できますか？</span>
+              <span class="arrow">▼</span>
+            </button>
+            <div class="faq-mini-a" role="region">スノーケリングは6歳から参加可能です。体験ダイビングは12歳以上、JUDFライセンス講習は10歳以上（ジュニアコース）が対象です。</div>
+          </div>
+          <div class="faq-mini-item">
+            <button class="faq-mini-q" aria-expanded="false">
+              <span>宿泊のアレンジも可能ですか？</span>
+              <span class="arrow">▼</span>
+            </button>
+            <div class="faq-mini-a" role="region">提携する宿泊施設のご紹介が可能です。ダイビングパックとセットでお得なプランもありますので、お問い合わせフォームからご相談ください。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta-section">
+      <div class="cta-text">
+        <div class="cta-title">まずは気軽にご相談を。</div>
+        <div class="cta-sub">ダイビング初心者から上級者まで、丁寧にサポートします。</div>
+      </div>
+      <a href="tel:0465XXXXXX" class="btn btn-orange">電話で問い合わせる →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <a href="index.html" class="footer-brand">SEA<span>VANS</span></a>
+      <p class="footer-info">〒259-0301 神奈川県足柄下郡湯河原町中央1丁目10-2<br>TEL: 0465-XX-XXXX<br>JUDF認定ダイビングショップ</p>
+    </div>
+    <nav aria-label="フッターナビ1"><div class="footer-heading">ページ</div><ul><li><a href="index.html">ホーム</a></li><li><a href="about.html">ショップ紹介</a></li><li><a href="dive-sites.html">ダイブサイト</a></li><li><a href="services.html">サービス・料金</a></li></ul></nav>
+    <nav aria-label="フッターナビ2"><div class="footer-heading">サポート</div><ul><li><a href="services.html#how">予約方法</a></li><li><a href="services.html#faq">よくある質問</a></li><li><a href="contact.html">アクセス</a></li><li><a href="contact.html">お問い合わせ</a></li></ul></nav>
+    <nav aria-label="SNS"><div class="footer-heading">Follow Us</div><ul><li><a href="#" rel="noopener">Instagram</a></li><li><a href="#" rel="noopener">Facebook</a></li><li><a href="#" rel="noopener">YouTube</a></li></ul></nav>
+  </footer>
+  <div class="footer-bottom">© 2024 シーバンス / Seavans Dive Guide. JUDF認定ショップ. All rights reserved.</div>
+
+  <script>
+    // Hamburger nav
+    const burger = document.getElementById('navBurger');
+    const links  = document.getElementById('navLinks');
+    burger.addEventListener('click', () => {
+      const open = links.classList.toggle('is-open');
+      burger.setAttribute('aria-expanded', open);
+      burger.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+    });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      links.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+    }));
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-mini-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-mini-item');
+        const isOpen = item.classList.contains('is-open');
+        document.querySelectorAll('.faq-mini-item').forEach(i => {
+          i.classList.remove('is-open');
+          i.querySelector('.faq-mini-q').setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
